@@ -1,3 +1,12 @@
+# Sistema de Control de Materiales (CETI / CEDGE) 🏫
+### SICOMATH-CETI
+
+**Materia:** Tecnologías Web  
+**Profesor:** M.T.I.E. Irving Ulises Hernández Miguel  
+**Ciclo:** 2025-2026  
+
+---
+
 # SICOMATH-CETI 🏫 - Sistema de Control de Materiales y Préstamos de Aulas
 
 SICOMATH-CETI es una aplicación de escritorio robusta desarrollada para optimizar la gestión, reserva y control de inventario de las aulas comunes, laboratorios de cómputo y materiales educativos del plantel. La plataforma ofrece una interfaz gráfica de alta fidelidad, interactiva y responsiva que permite visualizar el mapa del mobiliario en tiempo real para agilizar los flujos de solicitudes de alumnos y docentes.
