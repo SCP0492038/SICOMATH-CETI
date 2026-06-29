@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SICOMATH - Control de Préstamos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            institucional: {
+              guinda: '#7A1C1C',
+              menta: '#EBF5F0',
+              azulOscuro: '#131131',
+              guindaHover: '#53101B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .dot-interactivo {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      transform: translate(-50%, -50%); /* Clava el centro del botón en la coordenada */
+    }
+  </style>
+</head>
+<body class="h-screen w-screen bg-institucional-menta flex m-0 p-0 overflow-hidden font-sans select-none relative">
+
+  <button onclick="window.location.href='../dashboard/index.html'" class="absolute top-6 left-6 z-50 bg-white border border-gray-200 text-gray-700 px-4 py-2 rounded-xl font-bold text-xs hover:bg-gray-50 active:scale-95 transition-all shadow-sm flex items-center space-x-1">
+    <span>🏠</span> <span>Volver al Inicio</span>
+  </button>
+
+  <div id="vistaSeleccion" class="flex-1 flex flex-col items-center justify-center p-8 transition-all duration-300">
+    <h2 class="text-3xl font-black text-institucional-azulOscuro mb-2 text-center">Módulo de Préstamos</h2>
+    <p class="text-gray-500 mb-10 text-center font-medium">Selecciona el tipo de espacio que deseas gestionar en el plantel</p>
+    
+    <div class="flex flex-wrap justify-center gap-12 max-w-4xl w-full">
+      
+      <button id="btnSeleccionarAula" class="flex-1 min-w-[280px] bg-white p-6 rounded-3xl shadow-md border border-gray-100 hover:shadow-xl hover:scale-105 active:scale-98 transition-all flex flex-col items-center justify-between group">
+        <div class="h-44 flex items-center justify-center p-2 pointer-events-none">
+          <img src="../../assets/asientosNormales.png" alt="Aula Común" class="max-h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity">
+        </div>
+        <div class="w-full text-center mt-4 border-t border-gray-100 pt-4 pointer-events-none">
+          <h3 class="text-xl font-bold text-institucional-azulOscuro group-hover:text-institucional-guinda transition-colors">Aula</h3>
+          <p class="text-xs text-gray-400 mt-1">Salones de clases tradicionales 1 y 2</p>
+        </div>
+      </button>
+
+      <button id="btnSeleccionarComputo" class="flex-1 min-w-[280px] bg-white p-6 rounded-3xl shadow-md border border-gray-100 hover:shadow-xl hover:scale-105 active:scale-98 transition-all flex flex-col items-center justify-between group">
+        <div class="h-44 flex items-center justify-center p-2 pointer-events-none">
+          <img src="../../assets/asientos.png" alt="Sala de Cómputo" class="max-h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity">
+        </div>
+        <div class="w-full text-center mt-4 border-t border-gray-100 pt-4 pointer-events-none">
+          <h3 class="text-xl font-bold text-institucional-azulOscuro group-hover:text-institucional-guinda transition-colors">Sala de Cómputo</h3>
+          <p class="text-xs text-gray-400 mt-1">Laboratorios con equipamiento informático 1 y 2</p>
+        </div>
+      </button>
+      
+    </div>
+  </div>
+
+  <div id="vistaMapa" class="hidden flex-1 h-full p-4 flex gap-4 overflow-hidden pt-20">
+    
+    <div class="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col items-center justify-center relative">
+      
+      <button id="btnRegresar" class="absolute top-4 left-4 bg-gray-100 text-gray-700 px-4 py-2 rounded-xl font-bold text-xs hover:bg-gray-200 active:scale-95 transition-all flex items-center space-x-1">
+        <span>⬅</span> <span>Regresar</span>
+      </button>
+
+      <div class="text-center mb-1">
+        <span class="text-xs font-bold tracking-widest text-gray-400 uppercase bg-gray-50 px-3 py-1 rounded-full border border-gray-100">FRENTE / PIZARRÓN</span>
+      </div>
+
+      <div class="relative max-h-[90%] aspect-[11/10] flex items-center justify-center">
+        <img id="imagenMapaCompleto" src="../../assets/asientosNormales.png" alt="Mapa Base" class="max-h-full max-w-full object-contain">
+        
+        <div id="contenedorDots" class="mapa-interactivo-contenedor">
+          </div>
+      </div>
+    </div>
+
+    <div class="w-80 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col justify-between">
+      <div class="space-y-4">
+        <div>
+          <span id="badgeTipo" class="text-[10px] font-extrabold tracking-wider bg-institucional-menta text-institucional-guinda px-2.5 py-1 rounded-md uppercase">CATEGORÍA</span>
+          <h3 id="tituloEspacio" class="text-xl font-black text-institucional-azulOscuro mt-2">Especificar Aula</h3>
+          
+          <select id="selectorSubAula" class="w-full mt-2 bg-gray-50 border border-gray-200 text-gray-800 text-sm rounded-xl p-2.5 font-semibold outline-none cursor-pointer focus:ring-2 focus:ring-institucional-guinda"></select>
+        </div>
+
+        <hr class="border-gray-100" />
+
+        <div class="bg-red-50 p-3.5 rounded-xl border border-red-100">
+          <h4 class="text-xs font-bold text-red-900 flex items-center space-x-1">
+            <span>🚨</span> <span>Solicitud de Aula Completa</span>
+          </h4>
+          <p class="text-[11px] text-red-700 mt-1 mb-3">Reserva todo el espacio. Todos los botones cambiarán de verde a rojo automáticamente.</p>
+          
+          <button id="btnSolicitudAulaCompleta" class="w-full bg-red-600 text-white py-2 px-3 rounded-lg text-xs font-bold hover:bg-red-700 active:scale-95 transition-all shadow-sm mb-2">
+            Reservar Toda el Aula
+          </button>
+          <button id="btnLiberarAulaCompleta" class="w-full bg-white text-gray-600 border border-gray-200 py-2 px-3 rounded-lg text-xs font-bold hover:bg-gray-50 active:scale-95 transition-all">
+            Liberar / Vaciar Aula
+          </button>
+        </div>
+
+        <div id="formIndividual" class="space-y-3 pt-2">
+          <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Asiento Individual</h4>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-600 mb-1">Identificador:</label>
+            <input type="text" id="inputAsientoId" readonly class="w-full bg-gray-50 border border-gray-200 text-gray-500 text-xs rounded-lg p-2 font-bold outline-none" value="Ninguno">
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-gray-100">
+        <button id="btnGuardarIndividual" class="w-full bg-institucional-guinda text-white py-2.5 rounded-xl font-bold text-xs hover:bg-institucional-guindaHover active:scale-95 transition-all shadow-md">
+          Guardar Cambios
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="prestamos.js"></script>
+</body>
+</html>
