@@ -4,8 +4,7 @@ const passwordInput = document.getElementById('password');
 const errorMessage = document.getElementById('errorMessage');
 
 loginForm.addEventListener('submit', async (e) => {
-  e.preventDefault(); // <-- PASO CRÍTICO: Evita que la página intente recargarse en el navegador
-  
+  e.preventDefault();
   errorMessage.classList.add('hidden');
   
   const credentials = {
@@ -13,17 +12,18 @@ loginForm.addEventListener('submit', async (e) => {
     password: passwordInput.value
   };
 
-  // Invoca el puente que acabas de configurar en el preload
-  const result = await window.electronAPI.login(credentials);
+  try {
+    const result = await window.electronAPI.login(credentials);
 
-  // Muestra el resultado real que viene desde main.js / SQLite
-  if (result.success) {
-    alert(`¡Éxito! Bienvenido: ${result.nombre} (${result.role})`);
-    // Aquí rediriges al panel principal en el futuro:
-    // window.location.href = '../dashboard/index.html';
-  } else {
-    // Pinta el error en la caja roja (Usuario no encontrado, Contraseña incorrecta, etc.)
-    errorMessage.textContent = result.message;
-    errorMessage.classList.remove('hidden');
+    if (result.success) {
+      // 1. Quitamos la alerta para que la transición sea inmediata y fluida
+      // 2. Corregimos la ruta relativa para entrar directo a la carpeta vecina
+      window.location.href = '../dashboard/index.html';
+    } else {
+      errorMessage.textContent = result.message;
+      errorMessage.classList.remove('hidden');
+    }
+  } catch (error) {
+    console.error("Error en la redirección:", error);
   }
 });
