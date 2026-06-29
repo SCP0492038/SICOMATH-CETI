@@ -20,3 +20,6 @@ Thumbs.db
 dist/
 out/
 build/
+
+# Base de datos local
+sicomathe.db
